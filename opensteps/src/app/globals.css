@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Font CSS variables — Inter loaded via <link> in layout.tsx */
+    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-jetbrains-mono: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    @apply bg-neutral-50 text-neutral-900 antialiased;
+  }
+
+  h1 {
+    @apply text-[28px] leading-tight font-bold tablet:text-[36px];
+  }
+
+  h2 {
+    @apply text-[22px] leading-snug font-bold tablet:text-[28px];
+  }
+
+  h3 {
+    @apply text-[18px] leading-snug font-semibold tablet:text-[22px];
+  }
+
+  h4 {
+    @apply text-[16px] leading-normal font-semibold tablet:text-[18px];
+  }
+
+  p {
+    @apply text-body tablet:text-body-lg;
+  }
+
+  * {
+    @apply border-neutral-200;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 rounded-full;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Hide scrollbar but keep scrollable */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
